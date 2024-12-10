@@ -1,0 +1,7 @@
+<view class="container">
+  <text class="title">你的签文是：</text>
+  <view class="qian">
+    <text>{{qian.title}}</text>
+    <text>{{qian.content}}</text>
+  </view>
+</view>
