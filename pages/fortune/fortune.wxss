@@ -1,0 +1,246 @@
+.omikuji-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40rpx;
+  min-height: 100vh;
+  background: #f5f5f5;
+}
+
+.fortune-shake {
+  font-size: 40rpx;
+  color: #666;
+  animation: shake 0.5s infinite;
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+  20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 400rpx;
+}
+
+.loading-text {
+  font-size: 36rpx;
+  color: #666;
+}
+
+.fortune-paper {
+  background: #fff;
+  border: 1px solid #000;
+  padding: 40rpx;
+  width: 80%;
+  max-width: 600rpx;
+  box-shadow: 2rpx 2rpx 10rpx rgba(0,0,0,0.1);
+}
+
+.fortune-number {
+  text-align: center;
+  font-size: 40rpx;
+  font-weight: bold;
+  margin-bottom: 40rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 1px solid #000;
+}
+
+.fortune-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 40rpx 0;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  height: 400rpx;
+}
+
+.fortune-content > view { 
+  width: 100%; /* 确保每行占满宽度 */ 
+  border-left: 2px solid #000; /* 添加横线 */ 
+  padding: 10rpx 0; /* 可选，控制每行内容的上下间距 */ 
+} 
+
+.content-line {
+  font-size: 43rpx;
+  margin: 0 34rpx;
+  line-height: 1.6;
+}
+
+.fortune-reading {
+  padding: 20rpx;
+  border-top: 1px solid #000;
+}
+
+.reading-text {
+  font-size: 32rpx;
+  margin-bottom: 20rpx;
+  color: #666;
+}
+
+.fortune-level {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #d4343f;
+  text-align: center;
+  margin: 20rpx 0;
+}
+
+.fortune-description {
+  font-size: 32rpx;
+  line-height: 1.6;
+  margin-bottom: 20rpx;
+}
+
+.fortune-advice {
+  font-size: 32rpx;
+  color: #666;
+  line-height: 1.6;
+  padding-top: 20rpx;
+  border-top: 1px solid #eee;
+  white-space:pre-wrap;
+}
+
+.fortune-image {
+  width: 33%; /* 宽度为 fortune-paper 的三分之一 */
+  height: 90px; /* 高度根据图片比例自动调整 */
+  margin-top: 20rpx; /* 与 fortune-advice 的间距 */
+  border-radius: 10rpx; /* 圆角 */
+  object-fit: cover; /* 确保图片内容按比例裁剪 */
+  margin-left: auto;
+}
+.back-button {
+  flex: 1; /* 每个按钮占据相同的空间 */
+  margin: 0 10px; /* 按钮间的间隔 */
+  white-space: nowrap;
+  margin-top: 20rpx;
+  background: #4A4A4A;
+  color: white;
+  border-radius: 10rpx;
+  padding: 30rpx 60rpx;
+  display: flex; /* 使用 Flexbox */
+  justify-content: center; /* 水平居中对齐 */
+  align-items: center; /* 垂直居中对齐 */
+}
+
+.down-button {
+  white-space: nowrap;
+  margin-top: 20rpx;
+  background: #4A4A4A;
+  color: white;
+  border-radius: 10rpx;
+  padding: 30rpx 60rpx;
+  display: flex; /* 使用 Flexbox */
+  justify-content: center; /* 水平居中对齐 */
+  align-items: center; /* 垂直居中对齐 */
+}
+
+.back-button:active {
+  opacity: 0.8;
+}
+
+.button-container {
+  display: flex;
+  justify-content: space-between; /* 水平分布并均匀间隔 */
+  align-items: center; /* 垂直居中对齐 */
+  padding: 10px;
+}
+
+.share-btn {
+  background: #07c160;
+  color: white;
+  padding: 20rpx 40rpx;
+  border-radius: 10rpx;
+  margin: 20rpx;
+}
+
+.share-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 999;
+  visibility: hidden;
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+
+.share-modal.show {
+  visibility: visible;
+  opacity: 1;
+}
+
+.share-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.share-panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #fff;
+  border-radius: 20rpx 20rpx 0 0;
+  padding: 30rpx;
+}
+
+.share-title {
+  text-align: center;
+  font-size: 28rpx;
+  color: #999;
+  margin-bottom: 30rpx;
+}
+
+.share-options {
+  display: flex;
+  justify-content: space-around;
+  padding: 20rpx 0;
+}
+
+.share-item {
+  background: none;
+  padding: 0;
+  width: 160rpx;
+  height: auto;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.share-item::after {
+  border: none;
+}
+
+.share-icon {
+  width: 100rpx;
+  height: 100rpx;
+  margin-bottom: 10rpx;
+}
+
+.share-item text {
+  font-size: 24rpx;
+  color: #333;
+}
+
+.share-cancel {
+  margin-top: 30rpx;
+  border-top: 1rpx solid #eee;
+  padding-top: 20rpx;
+  text-align: center;
+  color: #666;
+  background: none;
+}
+
+.share-cancel::after {
+  border: none;
+}

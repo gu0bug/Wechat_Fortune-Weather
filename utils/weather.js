@@ -1,4 +1,9 @@
-const API_KEY = "795a2afe56a54c09963b38c4400361d5"; // 替换为实际密钥
+/**
+ * @Author: Gu0 Qiang <gu0bug0@gmail.com>
+ * @Date: 2025-01-14
+ * @Description: weather.js
+ */
+const API_KEY = "your_api_key_here"; // 替换为实际密钥
 const BASE_URL = "https://devapi.qweather.com/v7/weather/now";
 
 function getWeather(latitude, longitude) {

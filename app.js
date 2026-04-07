@@ -1,3 +1,8 @@
+/**
+ * @Author: Gu0 Qiang <gu0bug0@gmail.com>
+ * @Date: 2024-12-25
+ * @Description: app.js
+ */
 // app.js
 App({
   onLaunch() {

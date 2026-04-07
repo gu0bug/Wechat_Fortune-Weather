@@ -1,0 +1,55 @@
+<view class="omikuji-container">
+    <view class="loading-container" wx:if="{{isShaking}}">
+        <view class="fortune-shake">正在求签...</view>
+    </view>
+
+    <view class="fortune-paper" id="fortune-paper" wx:if="{{currentFortune && !isShaking}}">
+        <!-- 签号 -->
+        <view class="fortune-number">第 {{number}} {{currentFortune.level}}</view>
+        
+        <!-- 签文内容 - 模仿传统竖排文字 -->
+        <view class="fortune-content">
+            <view class="content-line">{{line1}}</view>
+            <view class="content-line">{{line2}}</view>
+            <view class="content-line">{{line3}}</view>
+            <view class="content-line">{{line4}}</view>
+        </view>
+
+        <!-- 解签内容 -->
+        <view class="fortune-reading">
+            <!--view class="reading-text">{{currentFortune.reading}}</view-->
+            <!--view class="fortune-level">{{currentFortune.fortune}}</view-->
+            <!--view class="fortune-description">{{currentFortune.description}}</view-->
+            <view class="fortune-advice">{{currentFortune.advice}}</view>
+            <!--image class="fortune-image" src="" mode="aspectFill"></image>
+            <image class="fortune-image" src="" mode="aspectFill"></image-->
+            <!--image class="fortune-image" src="/images/qrcodes/qrcode_{{fortuneId}}.png" mode="aspectFill"></image-->
+        </view>
+    </view>
+    <view class="button-container">
+
+      <button class="back-button" bindtap="onLoad" wx:if="{{currentFortune && !isShaking && !share}}">再来一次</button>
+      <button class="back-button" open-type="share" id="single" wx:if="{{currentFortune && !isShaking && !share}}">分享</button>
+      <!--button class="back-button"  bindtap="handleShare" wx:if="{{currentFortune && !isShaking && !share}}">分享</button-->
+    </view>
+    <button class="down-button" bindtap="backToWeather" wx:if="{{currentFortune && !isShaking && !share}}">首页</button>
+    <button class="down-button" bindtap="onLoad" wx:if="{{currentFortune && !isShaking && share}}">我也来试试手气</button>
+<!-- 分享菜单 -->
+<view class="share-modal {{showShareMenu ? 'show' : ''}}">
+  <view class="share-mask" bindtap="closeShareMenu"></view>
+  <view class="share-panel">
+    <view class="share-title">分享到</view>
+    <view class="share-options">
+      <button class="share-item" open-type="share">
+        <image class="share-icon" src="/images/wx_logo.png" />
+        <text>发送给朋友</text>
+      </button>
+      <button class="share-item" bindtap="onShareTimeline">
+        <image class="share-icon" src="/images/moments.png" />
+        <text>分享到朋友圈</text>
+      </button>
+    </view>
+      <button class="share-cancel" bindtap="closeShareMenu">取消</button>
+    </view>
+  </view>
+</view>
